@@ -1,0 +1,99 @@
+import pdfplumber
+import re
+from docx import Document
+
+def extract_text_from_pdf(pdf_path):
+    text = ""
+    with pdfplumber.open(pdf_path) as pdf:
+        for page in pdf.pages:
+            page_text = page.extract_text()
+            if page_text:
+                text += page_text + "\n"
+    return text
+
+
+
+def extract_email(text):
+    pattern = r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-z]{2,}'
+    email = re.search(pattern , text)
+    if email:
+        return email.group()
+    return None
+
+
+
+def extract_phone(text):
+    pattern = r'[0-9]{10}'
+    phone = re.search(pattern,text)
+    if phone:
+        return phone.group()
+    return None
+
+
+
+
+def extract_name(text):
+    pattern = r"Name\s*:\s*(.*)"
+    name = re.search(pattern,text)
+    if name:
+        return name.group(1)
+    return None
+
+
+
+
+
+def extract_skill(text):
+    pattern = r"Technical Skill Summary\s*(.*?)(?=Software Testing Skill Summary)"
+    skill = re.search(pattern,text,re.IGNORECASE|re.DOTALL)
+    if skill:
+        return skill.group(1).strip()
+    return None
+
+
+
+
+
+def extract_education(text):
+    pattern = r"Education\s*(.*?)(?=Training Attended)"
+    edu = re.search(pattern , text , re.IGNORECASE|re.DOTALL)
+    if edu:
+        return edu.group(1).strip()
+    return None
+
+
+def resume_parser(file_path):
+    if file_path.lower().endswith(".pdf"):
+        text = extract_text_from_pdf(file_path)
+    elif file_path.lower().endswith(".docx"):
+        text = extract_text_from_docx(file_path)
+    else:
+        return None
+    name = extract_name(text)
+    email = extract_email(text)
+    phone = extract_phone(text)
+    skill = extract_skill(text)
+    edu = extract_education(text)
+    data = {
+        "name":name,
+        "email":email,
+        "phone":phone,
+        "skill":skill,
+        "education":edu,
+
+    }
+    return data
+
+
+
+
+
+
+# Docx 
+def extract_text_from_docx(docx_path):
+    doc = Document(docx_path)
+    text = ""
+    for para in doc.paragraphs:
+        text += para.text + "\n"
+    return text
+
