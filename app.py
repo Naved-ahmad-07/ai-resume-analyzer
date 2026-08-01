@@ -1,6 +1,7 @@
 from flask import Flask,render_template,request
 import os
 from werkzeug.utils import secure_filename
+from modules.resume_parser import extract_resume
 app = Flask(__name__)
 upload_folder = "uploads"
 allowed_extention = {"pdf","doc","docx"}
@@ -27,9 +28,11 @@ def home():
         filename = secure_filename(uploaded_file.filename)
         file_path = os.path.join(app.config["upload_folder"],filename)
         uploaded_file.save(file_path)
+        text = extract_resume(file_path)
         return render_template (
             "index.html",
-            message=f"File Received : {uploaded_file.filename}"
+            message=f"File Received : {uploaded_file.filename}",
+            text = text
         )
     return render_template("index.html")
 if __name__== "__main__":

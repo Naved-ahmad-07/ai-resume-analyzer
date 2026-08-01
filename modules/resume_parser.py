@@ -1,6 +1,7 @@
 import pdfplumber
-import re
 from docx import Document
+import re
+
 
 def extract_text_from_pdf(pdf_path):
     text = ""
@@ -62,7 +63,7 @@ def extract_education(text):
     return None
 
 
-def resume_parser(file_path):
+def extract_resume(file_path):
     if file_path.lower().endswith(".pdf"):
         text = extract_text_from_pdf(file_path)
     elif file_path.lower().endswith(".docx"):
