@@ -1,0 +1,9 @@
+Looking for a Python Developer.
+
+Required Skills:
+Python
+Flask
+SQL
+Git
+Docker
+REST API
