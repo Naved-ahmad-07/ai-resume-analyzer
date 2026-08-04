@@ -2,6 +2,11 @@ import pdfplumber
 from docx import Document
 import re
 
+SKILLS = [
+    "Python", "Flask", "SQL", "Git", "Docker",
+    "Java", "C++", "JavaScript", "HTML", "CSS",
+    "React", "Node.js", "MongoDB", "MySQL"
+]
 
 def extract_text_from_pdf(pdf_path):
     text = ""
@@ -45,10 +50,15 @@ def extract_name(text):
 
 
 def extract_skill(text):
-    pattern = r"Technical Skill Summary\s*(.*?)(?=Software Testing Skill Summary)"
-    skill = re.search(pattern,text,re.IGNORECASE|re.DOTALL)
-    if skill:
-        return skill.group(1).strip()
+    found = []
+
+    text = text.lower()
+
+    for skill in SKILLS:
+        if skill.lower() in text:
+            found.append(skill)
+
+    return found
 
 
 

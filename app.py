@@ -37,7 +37,7 @@ def home():
         return render_template (
             "index.html",
             message=f"File Received : {uploaded_file.filename}",
-            op = f"{resume_skill}"
+            op = f"matched_skills: {result.get("matched_skills")} \n missing_skills: {result.get("missing_skills")}"
         )
     return render_template("index.html")
 if __name__== "__main__":
