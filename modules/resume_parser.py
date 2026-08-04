@@ -49,7 +49,6 @@ def extract_skill(text):
     skill = re.search(pattern,text,re.IGNORECASE|re.DOTALL)
     if skill:
         return skill.group(1).strip()
-    return None
 
 
 

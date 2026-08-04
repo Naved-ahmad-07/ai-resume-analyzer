@@ -19,14 +19,23 @@
             required
         >
         <br><br>
+        <label><strong>Paste Job Description</strong></label><br>
+        <textarea
+            name="job_description"
+            rows="8"
+            cols="60"
+            placeholder="Paste the Job Description here..."
+            required
+        ></textarea>
+
+        <br><br>
         <button type="submit">Upload</button>
     </form>
     {% if message %}
         <p>{{ message }}</p>
     {% endif %}
-    <br><br>
-    {% if text %}
-        <p>{{ text }}</p>
+    {% if op %}
+        <p>{{ op }}</p>
     {% endif %}
 </body>
 </html>

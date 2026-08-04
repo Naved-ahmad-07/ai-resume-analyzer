@@ -6,10 +6,10 @@ PREDEFINED_SKILLS = [
     "Git", "Docker", "React", "JavaScript", "REST API"
 ]
 
-def extract_skills_from_text(text):
+def extract_skills_from_text(jd_skills):
     """Text (JD) me se predefined skills search karke list banata hai."""
     found_skills = []
-    text_lower = text.lower()
+    text_lower = jd_skills.lower()
     
     for skill in PREDEFINED_SKILLS:
         if skill.lower() in text_lower:
@@ -19,13 +19,19 @@ def extract_skills_from_text(text):
 
 def match_skills(resume_skills, jd_skills):
     """Task 4 & 5: Resume aur JD skills compare karke dictionary return karta hai."""
-    resume_set = set(resume_skills)
-    jd_set = set(jd_skills)
-    
-    matched_skills = list(resume_set.intersection(jd_set))
-    missing_skills = list(jd_set.difference(resume_set))
+    resume_set = {skill.lower() for skill in resume_skills}
+    jd_set = {skill.lower() for skill in jd_skills}
+
+    matched=[]
+    missing=[]
+
+    for skill in jd_skills:
+        if skill.lower() in resume_set:
+            matched.append(skill)
+        else:
+            missing.append(skill)
     
     return {
-        "matched_skills": matched_skills,
-        "missing_skills": missing_skills
+        "matched_skills": matched,
+        "missing_skills":missing
     }
