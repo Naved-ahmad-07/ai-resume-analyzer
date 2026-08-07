@@ -1,7 +1,8 @@
 from flask import Flask,render_template,request
 import os
 from werkzeug.utils import secure_filename
-from modules.resume_parser import extract_resume
+from modules.resume_parser import extract_resume,extract_skill
+from modules.skill_matcher import match_skills,extract_skills_from_text
 app = Flask(__name__)
 upload_folder = "uploads"
 allowed_extention = {"pdf","doc","docx"}
@@ -15,6 +16,7 @@ def allowed_file(filename):
 def home():
     if request.method == "POST":
         uploaded_file =  request.files["Resume"]
+        job_description = request.form["job_description"]
         if uploaded_file.filename == "":
             return render_template (
                 "index.html",
@@ -28,11 +30,14 @@ def home():
         filename = secure_filename(uploaded_file.filename)
         file_path = os.path.join(app.config["upload_folder"],filename)
         uploaded_file.save(file_path)
-        text = extract_resume(file_path)
+        resume_text = extract_resume(file_path)
+        resume_skill = resume_text.get("skill")
+        jd_skills = extract_skills_from_text(job_description)
+        result = match_skills(resume_skill,jd_skills)
         return render_template (
             "index.html",
             message=f"File Received : {uploaded_file.filename}",
-            text = text
+            op = f"{resume_skill}"
         )
     return render_template("index.html")
 if __name__== "__main__":
