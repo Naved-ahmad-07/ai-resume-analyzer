@@ -8,6 +8,16 @@ SKILLS = [
     "React", "Node.js", "MongoDB", "MySQL"
 ]
 
+def extract_text_from_file(file_path):
+    if file_path.lower().endswith(".pdf"):
+        return extract_text_from_pdf(file_path)
+
+    elif file_path.lower().endswith(".docx"):
+        return extract_text_from_docx(file_path)
+
+    return ""
+
+
 def extract_text_from_pdf(pdf_path):
     text = ""
     with pdfplumber.open(pdf_path) as pdf:

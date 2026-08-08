@@ -24,7 +24,7 @@ def calculate_ats_score(result, resume_text):
     resume_lower = resume_text.lower()
 
     for section in sections:
-        if section in resume_lower:
+        if section in resume_text:
             found_sections += 1
 
     section_score = (found_sections / len(sections)) * 20
