@@ -40,5 +40,13 @@
     {% if ats_score %}
         <p>{{ ats_score }}</p>
     {% endif %}
-</body>
+    {% if suggestions_list %}
+        <h3>Suggestions:</h3>
+            <ul>
+                {% for item in suggestions_list %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+    {% endif %}
+    </body>
 </html>
