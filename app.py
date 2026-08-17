@@ -8,7 +8,7 @@ from modules.ats_calculator import calculate_ats_score
 from modules.suggestions import generate_suggestions 
 app = Flask(__name__)
 upload_folder = "uploads"
-allowed_extention = {"pdf","doc","docx"}
+allowed_extention = {"pdf","docx"}
 app.config["upload_folder"] = upload_folder
 def allowed_file(filename):
     return (
@@ -28,7 +28,7 @@ def home():
         if not allowed_file(uploaded_file.filename):
             return render_template (
                 "index.html",
-                message="Invalid file type. Please upload PDF, DOC or DOCX only."
+                message="Invalid file type. Please upload PDF or DOCX only."
             )
         filename = secure_filename(uploaded_file.filename)
         file_path = os.path.join(app.config["upload_folder"],filename)
