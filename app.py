@@ -1,10 +1,10 @@
-import ast
+
 from flask import Flask,render_template,request
 import os
 from werkzeug.utils import secure_filename
 from modules.resume_parser import extract_resume,extract_text_from_file
 from modules.skill_matcher import match_skills
-from modules.ats_calculator import calculate_ats_score
+from modules.ats_calculator import calculate_ats_score, calculate_contact_score, calculate_section_score, calculate_skill_match
 from modules.suggestions import generate_suggestions 
 app = Flask(__name__)
 upload_folder = "uploads"
@@ -36,18 +36,42 @@ def home():
         resume_data = extract_resume(file_path)
         resume_text = extract_text_from_file(file_path)
         result = match_skills(resume_text,job_description)
-        score = calculate_ats_score(result,resume_text)
+        skill_match = calculate_skill_match(result)
+
+        section_score = calculate_section_score(resume_text)
+
+        contact_score = calculate_contact_score(resume_text)
+        score = calculate_ats_score(skill_match, section_score, contact_score)
         result.update(score)
         suggestions = generate_suggestions(result,resume_text)
-        real_list = ast.literal_eval(suggestions)
-        suggestions_list = [s for s in real_list if s]
-        return render_template (
-            "index.html",
-            message=f"File Received : {uploaded_file.filename}",
-            op = f"matched_skills: {result.get("matched_skills")} \n missing_skills: {result.get("missing_skills")}",
-            ats_score = f"ATS Score : {score.get("ats_score")}",
-            suggestions_list = suggestions_list
-        )
+        suggestions_list = suggestions
+        return render_template(
+        "index.html",
+
+        message=f"File Received: {uploaded_file.filename}",
+
+        resume_data=resume_data,
+
+        matched_skills=result.get("matched_skills", []),
+
+        missing_skills=result.get("missing_skills", []),
+
+        jd_skills=result.get("jd_skills", []),
+
+        resume_categories=result.get("resume_categories", {}),
+
+        jd_categories=result.get("jd_categories", {}),
+
+        ats_score=score.get("ats_score", 0),
+
+        skill_match=score.get("skill_match", 0),
+
+        section_score=score.get("section_score", 0),
+
+        contact_score=score.get("contact_score", 0),
+
+        suggestions_list=suggestions_list
+    )
     return render_template("index.html")
 if __name__== "__main__":
     app.run(debug=True)

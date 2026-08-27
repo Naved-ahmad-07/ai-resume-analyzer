@@ -30,29 +30,76 @@ def extract_text_from_pdf(pdf_path):
 
 
 def extract_email(text):
-    pattern = r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-z]{2,}'
-    email = re.search(pattern , text)
+
+    pattern = r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+
+    email = re.search(pattern, text)
+
     if email:
         return email.group()
+
     return None
 
 
 
 def extract_phone(text):
-    pattern = r'[0-9]{10}'
-    phone = re.search(pattern,text)
+
+    pattern = r"\b\d{10}\b"
+
+    phone = re.search(pattern, text)
+
     if phone:
         return phone.group()
+
     return None
 
 
 
-
 def extract_name(text):
-    pattern = r"Name\s*:\s*(.*)"
-    name = re.search(pattern,text)
-    if name:
-        return name.group(1)
+
+    lines = [
+        line.strip()
+        for line in text.splitlines()
+        if line.strip()
+    ]
+
+    # 1. Agar "Name: Rahul Sharma" format hai
+    for line in lines:
+
+        match = re.match(
+            r"^name\s*[:\-]\s*(.+)$",
+            line,
+            re.IGNORECASE
+        )
+
+        if match:
+            return match.group(1).strip()
+
+    # 2. First few lines me name dhundo
+    for line in lines[:10]:
+
+        # Email/phone ko ignore karo
+        if "@" in line:
+            continue
+
+        if re.search(r"\d", line):
+            continue
+
+        # Common headings ko ignore karo
+        if line.lower() in [
+            "resume",
+            "curriculum vitae",
+            "cv",
+            "profile",
+            "professional summary",
+            "summary"
+        ]:
+            continue
+
+        # Reasonable name: only letters, spaces, . and -
+        if re.match(r"^[A-Za-z][A-Za-z .'-]{2,50}$", line):
+            return line
+
     return None
 
 
@@ -75,12 +122,19 @@ def extract_skill(text):
 
 
 def extract_education(text):
-    pattern = r"Education\s*(.*?)(?=Training Attended)"
-    edu = re.search(pattern , text , re.IGNORECASE|re.DOTALL)
-    if edu:
-        return edu.group(1).strip()
-    return None
 
+    pattern = r"EDUCATION\s*(.*?)(?=EXPERIENCE|CERTIFICATIONS|ACHIEVEMENTS|$)"
+
+    education = re.search(
+        pattern,
+        text,
+        re.IGNORECASE | re.DOTALL
+    )
+
+    if education:
+        return education.group(1).strip()
+
+    return None
 
 def extract_resume(file_path):
     if file_path.lower().endswith(".pdf"):

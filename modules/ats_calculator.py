@@ -39,52 +39,8 @@ def calculate_ats_score(skill_match_percentage, section_percentage, contact_perc
     contact_score = contact_percentage * 0.10
     final_score = skill_score + section_score + contact_score
     return {
-        "skill_match": skill_match_percentage,
-        "section_score": section_percentage,
-        "contact_score": contact_percentage,
-        "ats_score": round(final_score)
+        "skill_match": round(skill_match_percentage, 2),
+        "section_score": round(section_percentage, 2),
+        "contact_score": round(contact_percentage, 2),
+        "ats_score": round(final_score, 2)
     }
-
-
-# TEST CODE 
-if __name__ == "__main__":
-    # 1. Sample Resume aur Job Description
-    sample_resume = """
-    John Doe
-    Email: john@example.com | Phone: 9876543210
-    
-    Education: B.Tech in CSE
-    Skills: Python, SQL, Git, HTML
-    Experience: 2 years as Python Developer
-    Projects: E-commerce Web App
-    """
-
-    sample_jd = """
-    Looking for a Python Developer.
-    Required Skills: Python, Django, SQL, Docker, HTML
-    """
-
-    # 2. Pehle skills match karwayenge
-    # (Agar match_skills doosri file me hai to import karna hoga)
-    mock_match_result = {
-        "resume_skills": ["Python", "SQL", "Git", "HTML"],
-        "jd_skills": ["Python", "Django", "SQL", "Docker", "HTML"],
-        "matched_skills": ["Python", "SQL", "HTML"],
-        "missing_skills": ["Django", "Docker"]
-    }
-
-    # 3. Teeno scores nikalo
-    skill_pct = calculate_skill_match(mock_match_result)
-    section_pct = calculate_section_score(sample_resume)
-    contact_pct = calculate_contact_score(sample_resume)
-
-    # 4. ATS Score calculate karo
-    final_ats = calculate_ats_score(skill_pct, section_pct, contact_pct)
-
-    # 5. Output Print karo
-    print("\n--- ATS SCORE REPORT ---")
-    print(f"Skill Match Score:   {skill_pct:.2f}%")
-    print(f"Section Check Score: {section_pct:.2f}%")
-    print(f"Contact Info Score:  {contact_pct:.2f}%")
-    print("------------------------")
-    print(f"FINAL ATS SCORE:     {final_ats['ats_score']} / 100")

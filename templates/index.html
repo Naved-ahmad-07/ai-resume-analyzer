@@ -1,16 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Resume-analyzer</title>
+    <title>AI Resume Analyzer</title>
 </head>
+
 <body>
+
     <hr>
-    <h1 style="text-align: center;">Resume Analyzer</h1>
+
+    <h1 style="text-align: center;">
+        AI Resume Analyzer
+    </h1>
+
     <hr>
+
+
+    <!-- Upload Form -->
+
     <form action="/" method="post" enctype="multipart/form-data">
+
         <h3>Choose Resume</h3>
+
         <input
             type="file"
             name="Resume"
@@ -18,8 +31,15 @@
             accept=".pdf,.docx"
             required
         >
+
         <br><br>
-        <label><strong>Paste Job Description</strong></label><br>
+
+        <label>
+            <strong>Paste Job Description</strong>
+        </label>
+
+        <br>
+
         <textarea
             name="job_description"
             rows="8"
@@ -29,24 +49,247 @@
         ></textarea>
 
         <br><br>
-        <button type="submit">Upload</button>
+
+        <button type="submit">
+            Analyze Resume
+        </button>
+
     </form>
+
+
+    <hr>
+
+
+    <!-- Message -->
+
     {% if message %}
+
         <p>{{ message }}</p>
+
     {% endif %}
-    {% if op %}
-        <p>{{ op }}</p>
+
+
+    <!-- Resume Information -->
+
+    {% if resume_data %}
+
+        <h2>Resume Information</h2>
+
+        <p>
+            <strong>Name:</strong>
+            {{ resume_data.get("name") or "Not Found" }}
+        </p>
+
+        <p>
+            <strong>Email:</strong>
+            {{ resume_data.get("email") or "Not Found" }}
+        </p>
+
+        <p>
+            <strong>Phone:</strong>
+            {{ resume_data.get("phone") or "Not Found" }}
+        </p>
+
+        <p>
+            <strong>Education:</strong>
+            {{ resume_data.get("education") or "Not Found" }}
+        </p>
+
     {% endif %}
-    {% if ats_score %}
-        <p>{{ ats_score }}</p>
+
+
+    <!-- Resume Skills -->
+
+    {% if resume_data and resume_data.get("skill") %}
+
+        <h2>Detected Resume Skills</h2>
+
+        <ul>
+
+            {% for skill in resume_data.get("skill") %}
+
+                <li>✔ {{ skill }}</li>
+
+            {% endfor %}
+
+        </ul>
+
     {% endif %}
+
+
+    <!-- JD Skills -->
+
+    {% if jd_skills %}
+
+        <h2>Job Description Skills</h2>
+
+        <ul>
+
+            {% for skill in jd_skills %}
+
+                <li>{{ skill }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+    {% endif %}
+
+
+    <!-- Matched Skills -->
+
+    {% if matched_skills %}
+
+        <h2>Matched Skills</h2>
+
+        <ul>
+
+            {% for skill in matched_skills %}
+
+                <li>✔ {{ skill }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+    {% endif %}
+
+
+    <!-- Missing Skills -->
+
+    {% if missing_skills %}
+
+        <h2>Missing Skills</h2>
+
+        <ul>
+
+            {% for skill in missing_skills %}
+
+                <li>❌ {{ skill }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+    {% endif %}
+
+
+    <hr>
+
+
+    <!-- ATS Score -->
+
+    {% if ats_score is defined %}
+
+        <h2>ATS Score</h2>
+
+        <h1>{{ ats_score }}%</h1>
+
+
+        <h3>Score Breakdown</h3>
+
+        <p>
+            Skill Match: {{ skill_match }}%
+        </p>
+
+        <p>
+            Resume Sections: {{ section_score }}%
+        </p>
+
+        <p>
+            Contact Information: {{ contact_score }}%
+        </p>
+
+    {% endif %}
+
+
+    <!-- Resume Categories -->
+
+    {% if resume_categories %}
+
+        <h2>Resume Skill Categories</h2>
+
+        {% for category, skills in resume_categories.items() %}
+
+            <h3>{{ category }}</h3>
+
+            {% if skills %}
+
+                <ul>
+
+                    {% for skill in skills %}
+
+                        <li>{{ skill }}</li>
+
+                    {% endfor %}
+
+                </ul>
+
+            {% else %}
+
+                <p>No skills found</p>
+
+            {% endif %}
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    <!-- JD Categories -->
+
+    {% if jd_categories %}
+
+        <h2>JD Skill Categories</h2>
+
+        {% for category, skills in jd_categories.items() %}
+
+            <h3>{{ category }}</h3>
+
+            {% if skills %}
+
+                <ul>
+
+                    {% for skill in skills %}
+
+                        <li>{{ skill }}</li>
+
+                    {% endfor %}
+
+                </ul>
+
+            {% else %}
+
+                <p>No skills found</p>
+
+            {% endif %}
+
+        {% endfor %}
+
+    {% endif %}
+
+
+    <!-- Suggestions -->
+
     {% if suggestions_list %}
-        <h3>Suggestions:</h3>
-            <ul>
-                {% for item in suggestions_list %}
-                    <li>{{ item }}</li>
-                {% endfor %}
-            </ul>
+
+        <hr>
+
+        <h2>Suggestions</h2>
+
+        <ul>
+
+            {% for item in suggestions_list %}
+
+                <li>✔ {{ item }}</li>
+
+            {% endfor %}
+
+        </ul>
+
     {% endif %}
-    </body>
+
+
+</body>
+
 </html>

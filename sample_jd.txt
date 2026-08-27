@@ -1,9 +1,41 @@
-Looking for a Python Developer.
+PYTHON BACKEND DEVELOPER — SAMPLE JOB DESCRIPTION
+
+Company: TechNova Solutions
+
+We are looking for a Python Backend Developer to join our development team.
+
+Responsibilities:
+- Develop backend applications using Python and Flask.
+- Build and maintain REST APIs.
+- Work with SQL and MySQL databases.
+- Use Git for version control.
+- Work with Docker for application deployment.
+- Collaborate with frontend and development teams.
+- Write clean, maintainable and well-tested code.
 
 Required Skills:
 Python
 Flask
 SQL
+MySQL
 Git
 Docker
 REST API
+JavaScript
+HTML
+CSS
+
+Preferred Skills:
+MongoDB
+React
+Java
+
+Education:
+B.Tech/B.E. in Computer Science, Information Technology, or a related field.
+
+Experience:
+0–2 years of backend development experience or strong academic/project experience.
+
+Other Requirements:
+Good problem-solving and communication skills.
+Relevant projects and certifications are preferred.
