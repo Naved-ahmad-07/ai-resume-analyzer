@@ -28,7 +28,7 @@ CSS
 Preferred Skills:
 MongoDB
 React
-Java
+Javaa
 
 Education:
 B.Tech/B.E. in Computer Science, Information Technology, or a related field.
