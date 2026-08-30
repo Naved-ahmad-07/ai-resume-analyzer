@@ -1,8 +1,8 @@
-def generate_suggestions(result, resume_text, ats_score):
+def generate_suggestions(result, resume_data, ats_score):
 
     suggestions = []
     missing_skills = result.get("missing_skills", [])
-    resume_text_lower = resume_text.lower()
+    resume_text_lower = resume_data.get("text", "").lower()
 
     for skill in missing_skills:
         if skill.lower() == "docker":

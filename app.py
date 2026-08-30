@@ -34,16 +34,15 @@ def home():
         file_path = os.path.join(app.config["upload_folder"],filename)
         uploaded_file.save(file_path)
         resume_data = extract_resume(file_path)
-        resume_text = extract_text_from_file(file_path)
-        result = match_skills(resume_text,job_description)
+        result = match_skills(resume_data,job_description)
         skill_match = calculate_skill_match(result)
 
-        section_score = calculate_section_score(resume_text)
+        section_score = calculate_section_score(resume_data)
 
-        contact_score = calculate_contact_score(resume_text)
+        contact_score = calculate_contact_score(resume_data)
         score = calculate_ats_score(skill_match, section_score, contact_score)
         result.update(score)
-        suggestions = generate_suggestions(result,resume_text,score.get("ats_score", 0))
+        suggestions = generate_suggestions(result,resume_data,score.get("ats_score", 0))
         suggestions_list = suggestions
         return render_template(
         "index.html",

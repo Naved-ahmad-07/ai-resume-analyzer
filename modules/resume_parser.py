@@ -3,9 +3,48 @@ from docx import Document
 import re
 
 SKILLS = [
-    "Python", "Flask", "SQL", "Git", "Docker",
-    "Java", "C++", "JavaScript", "HTML", "CSS",
-    "React", "Node.js", "MongoDB", "MySQL"
+    "Python",
+    "Flask",
+    "SQL",
+    "Git",
+    "Docker",
+    "Java",
+    "C++",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "React",
+    "Node.js",
+    "MongoDB",
+    "MySQL",
+    "AWS",
+    "C#",
+    "PHP",
+    "Ruby",
+    "Swift",
+    "Kotlin",
+    "TypeScript",
+    "Angular",
+    "Vue.js",
+    "Django",
+    "Spring",
+    "Laravel",
+    "Express.js",
+    "GraphQL",
+    "RESTful APIs",
+    "REST API",
+    "Machine Learning",
+    "Deep Learning",
+    "Data Analysis",
+    "Data Visualization",
+    "Natural Language Processing",
+    "Computer Vision",
+    "DevOps",
+    "CI/CD",
+    "Agile Methodologies",
+    "Scrum",
+    "Kanban",
+    "Project Management"
 ]
 
 def extract_text_from_file(file_path):
@@ -136,6 +175,22 @@ def extract_education(text):
 
     return None
 
+
+def extract_projects(text):
+
+    pattern = r"PROJECTS\s*(.*?)(?=CERTIFICATIONS|EXPERIENCE|EDUCATION|ACHIEVEMENTS|$)"
+
+    projects = re.search(
+        pattern,
+        text,
+        re.IGNORECASE | re.DOTALL
+    )
+
+    if projects:
+        return projects.group(1).strip()
+
+    return None
+
 def extract_resume(file_path):
     if file_path.lower().endswith(".pdf"):
         text = extract_text_from_pdf(file_path)
@@ -148,13 +203,15 @@ def extract_resume(file_path):
     phone = extract_phone(text)
     skill = extract_skill(text)
     edu = extract_education(text)
+    projects = extract_projects(text)
     data = {
         "name":name,
         "email":email,
         "phone":phone,
-        "skill":skill,
+        "skills":skill,
         "education":edu,
-
+        "projects":projects,
+        "text":text
     }
     return data
 

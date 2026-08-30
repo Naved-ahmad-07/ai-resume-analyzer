@@ -239,10 +239,11 @@ def categorize_skills(found_skills):
 # MATCH RESUME WITH JD
 # ==========================================
 
-def match_skills(resume_text, job_description):
+def match_skills(resume_data, job_description):
 
     # Resume skills
-    resume_skills = extract_skills_from_text(resume_text)
+    resume_skills = resume_data.get("skills", [])
+    resume_skills = list(set(resume_skills))  # Remove duplicates
 
     # JD skills
     jd_skills = extract_skills_from_text(job_description)

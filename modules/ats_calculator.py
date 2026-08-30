@@ -7,31 +7,34 @@ def calculate_skill_match(result):
         return 0
     return (matched_skills / total_skills) * 100
 #resume sections score check krne ke liye
-def calculate_section_score(resume_text):
+def calculate_section_score(resume_data):
     sections = [
-        "education",
-        "experience",
-        "skills",
-        "projects",
-        "certifications"
+        resume_data.get("name"),
+        resume_data.get("email"),
+        resume_data.get("phone"),
+        resume_data.get("education"),
+        resume_data.get("projects")
     ]
-    resume_lower = resume_text.lower()
-    found_sections = 0
-    for section in sections:
-        if section in resume_lower:
-            found_sections += 1
-    return (found_sections / len(sections)) * 100
+
+    filled_sections = sum(
+        1 for section in sections
+        if section
+    )
+
+    section_score = (
+        filled_sections / len(sections)
+    ) * 100
 #contact information check krne ke liye
-def calculate_contact_score(resume_text):
-    email_pattern = r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
-    phone_pattern = r"\b\d{10}\b"
-    email = re.search(email_pattern, resume_text)
-    phone = re.search(phone_pattern, resume_text)
-    if email and phone:
-        return 100
-    elif email or phone:
-        return 50
-    return 0
+def calculate_contact_score(resume_data):
+    contact_score = 0
+
+    if resume_data.get("email"):
+        contact_score += 50
+
+    if resume_data.get("phone"):
+        contact_score += 50
+    return contact_score
+
 #main function:in 3no ko milake final ats score nikalega
 def calculate_ats_score(skill_match_percentage, section_percentage, contact_percentage):
     skill_score = skill_match_percentage * 0.70
