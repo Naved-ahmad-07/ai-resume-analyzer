@@ -24,6 +24,8 @@ def calculate_section_score(resume_data):
     section_score = (
         filled_sections / len(sections)
     ) * 100
+    return section_score
+
 #contact information check krne ke liye
 def calculate_contact_score(resume_data):
     contact_score = 0
