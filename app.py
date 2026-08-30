@@ -18,9 +18,9 @@ def allowed_file(filename):
 @app.route("/", methods=["GET","POST"])
 def home():
     if request.method == "POST":
-        uploaded_file =  request.files["Resume"]
+        uploaded_file = request.files.get("Resume")
         job_description = request.form["job_description"]
-        if uploaded_file.filename == "":
+        if uploaded_file is None or uploaded_file.filename == "":
             return render_template (
                 "index.html",
                 message="Please select a file."

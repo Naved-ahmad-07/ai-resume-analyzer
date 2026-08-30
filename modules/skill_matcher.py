@@ -36,7 +36,6 @@ PREDEFINED_SKILLS = [
     "Laravel",
     "Express.js",
     "GraphQL",
-    "RESTful APIs",
     "REST API",
     "Machine Learning",
     "Deep Learning",
@@ -242,7 +241,7 @@ def categorize_skills(found_skills):
 def match_skills(resume_data, job_description):
 
     # Resume skills
-    resume_skills = resume_data.get("skills", [])
+    resume_skills = extract_skills_from_text(resume_data.get("text", ""))
     resume_skills = list(set(resume_skills))  # Remove duplicates
 
     # JD skills
