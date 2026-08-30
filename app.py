@@ -43,7 +43,7 @@ def home():
         contact_score = calculate_contact_score(resume_text)
         score = calculate_ats_score(skill_match, section_score, contact_score)
         result.update(score)
-        suggestions = generate_suggestions(result,resume_text)
+        suggestions = generate_suggestions(result,resume_text,score.get("ats_score", 0))
         suggestions_list = suggestions
         return render_template(
         "index.html",
