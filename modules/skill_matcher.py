@@ -242,7 +242,7 @@ def match_skills(resume_data, job_description):
 
     # Resume skills
     resume_skills = extract_skills_from_text(resume_data.get("text", ""))
-    resume_skills = list(set(resume_skills))  # Remove duplicates
+    resume_skills = list(dict.fromkeys(resume_skills))  # Remove duplicates
 
     # JD skills
     jd_skills = extract_skills_from_text(job_description)

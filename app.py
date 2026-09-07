@@ -8,6 +8,7 @@ from modules.ats_calculator import calculate_ats_score, calculate_contact_score,
 from modules.suggestions import generate_suggestions 
 app = Flask(__name__)
 upload_folder = "uploads"
+os.makedirs(upload_folder, exist_ok=True)
 allowed_extention = {"pdf","docx"}
 app.config["upload_folder"] = upload_folder
 def allowed_file(filename):
@@ -19,7 +20,12 @@ def allowed_file(filename):
 def home():
     if request.method == "POST":
         uploaded_file = request.files.get("Resume")
-        job_description = request.form["job_description"]
+        job_description = request.form.get("job_description", "").strip()
+        if not job_description:
+            return render_template(
+                "index.html",
+                message="Please enter a job description."
+            )
         if uploaded_file is None or uploaded_file.filename == "":
             return render_template (
                 "index.html",
