@@ -1,0 +1,157 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #1f2937;
+}
+
+hr {
+    border: none;
+    height: 1px;
+    background: #dbe2ea;
+    margin: 20px 0;
+}
+
+h1 {
+    color: #1d4ed8;
+    margin-bottom: 10px;
+}
+
+h2 {
+    color: #1e3a8a;
+    margin-top: 30px;
+}
+
+h3 {
+    color: #374151;
+}
+
+form {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px dashed #93c5fd;
+    border-radius: 8px;
+    background: #eff6ff;
+    cursor: pointer;
+}
+
+textarea {
+    width: 100%;
+    margin-top: 10px;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    resize: vertical;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+textarea:focus,
+input[type="file"]:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #1d4ed8;
+    transform: translateY(-1px);
+}
+
+body > *:not(form):not(hr) {
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+p,
+ul {
+    line-height: 1.7;
+}
+
+ul {
+    padding-left: 25px;
+}
+
+li {
+    margin: 6px 0;
+}
+
+/* Result sections */
+
+body > h2,
+body > h3,
+body > p,
+body > ul {
+    background: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+}
+
+/* ATS Score */
+
+body > h1:nth-of-type(2) {
+    text-align: center;
+    font-size: 50px;
+    color: #16a34a;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+/* Suggestions */
+
+li {
+    color: #374151;
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 15px;
+    }
+
+    form {
+        padding: 20px;
+    }
+
+    textarea {
+        width: 100%;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    h2 {
+        font-size: 21px;
+    }
+}

@@ -1,27 +1,71 @@
-def generate_suggestions(result, resume_text):
+def generate_suggestions(result, resume_data, ats_score):
 
     suggestions = []
+    missing_skills = result.get("missing_skills", [])
+    resume_text_lower = resume_data.get("text", "").lower()
 
-    ats = result["ats_score"]
+    for skill in missing_skills:
+        if skill.lower() == "docker":
 
-    if ats >= 90:
-        suggestions.append("Excellent resume. Only minor improvements needed.")
+            suggestions.append(
+                "Consider adding Docker-related skills if you have experience."
+            )
 
-    elif ats >= 70:
-        suggestions.append("Good resume. Add missing skills to improve your ATS score.")
+        elif skill.lower() == "git":
 
-    else:
-        suggestions.append("Resume needs significant improvement.")
+            suggestions.append(
+                "Mention Git under your technical skills if you have experience."
+            )
 
-    for skill in result["missing_skills"]:
-        suggestions.append(f"Add {skill}")
+        elif skill.lower() == "rest api":
 
-    resume = resume_text.lower()
+            suggestions.append(
+                "Highlight REST API projects or experience if applicable."
+            )
 
-    if "projects" not in resume:
-        suggestions.append("Improve Projects Section")
+        elif skill.lower() == "python":
 
-    if "certification" not in resume:
-        suggestions.append("Add Certifications")
+            suggestions.append(
+                "Mention your Python projects or practical experience."
+            )
+
+        else:
+
+            suggestions.append(
+                f"Consider adding {skill} to your resume if you have relevant experience."
+            )
+
+
+    if "project" not in resume_text_lower:
+
+        suggestions.append(
+            "Add a Projects section to showcase your practical work."
+        )
+
+
+    if "certification" not in resume_text_lower:
+
+        suggestions.append(
+            "Add a Certifications section if you have completed relevant certifications."
+        )
+
+    if "email" not in resume_text_lower and "@" not in resume_text_lower:
+
+        suggestions.append(
+            "Add a professional email address to your resume."
+        )
+
+    if ats_score < 60:
+
+        suggestions.append(
+            "Your ATS score is low. Focus on matching relevant skills and improving resume sections."
+        )
+
+    elif ats_score < 80:
+
+        suggestions.append(
+            "Your resume has room for improvement. Add relevant skills and strengthen your resume sections."
+        )
+
 
     return suggestions

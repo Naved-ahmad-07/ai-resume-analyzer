@@ -4,23 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>AI Resume Analyzer</title>
-
-    <!-- Google Font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-          rel="stylesheet">
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-
-    <!-- CSS -->
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 
@@ -186,505 +170,241 @@
 
             </button>
 
-        </header>
+    </form>
 
 
+    <hr>
 
-        <!-- =====================================================
-             HERO
-        ====================================================== -->
 
-        <section class="hero">
+    <!-- Message -->
 
-            <div class="hero-content">
+    {% if message %}
 
-                <div class="ai-badge">
+        <p>{{ message }}</p>
 
-                    <i class="fa-solid fa-sparkles"></i>
+    {% endif %}
 
-                    AI POWERED
 
-                </div>
+    <!-- Resume Information -->
 
+    {% if resume_data %}
 
-                <h2>
+        <h2>Resume Information</h2>
 
-                    Make your resume
-                    <span>job-ready.</span>
+        <p>
+            <strong>Name:</strong>
+            {{ resume_data.get("name") or "Not Found" }}
+        </p>
 
-                </h2>
+        <p>
+            <strong>Email:</strong>
+            {{ resume_data.get("email") or "Not Found" }}
+        </p>
 
+        <p>
+            <strong>Phone:</strong>
+            {{ resume_data.get("phone") or "Not Found" }}
+        </p>
 
-                <p>
+        <p>
+            <strong>Education:</strong>
+            {{ resume_data.get("education") or "Not Found" }}
+        </p>
 
-                    Upload your resume, paste a job description,
-                    and let AI identify your strengths, missing
-                    skills and ATS compatibility.
+    {% endif %}
 
-                </p>
 
+    <!-- Resume Skills -->
 
-                <button class="hero-btn"
-                        type="button"
-                        onclick="scrollToAnalyzer()">
+    {% if resume_data and resume_data.get("skill") %}
 
-                    Start Analyzing
+        <h2>Detected Resume Skills</h2>
 
-                    <i class="fa-solid fa-arrow-right"></i>
+        <ul>
 
-                </button>
+            {% for skill in resume_data.get("skill") %}
 
-            </div>
+                <li>✔ {{ skill }}</li>
 
+            {% endfor %}
 
+        </ul>
 
-            <!-- HERO VISUAL -->
+    {% endif %}
 
-            <div class="hero-visual">
 
+    <!-- JD Skills -->
 
-                <!-- Skills Card -->
+    {% if jd_skills %}
 
-                <div class="floating-card card-one">
+        <h2>Job Description Skills</h2>
 
-                    <i class="fa-solid fa-circle-check"></i>
+        <ul>
 
-                    <div>
+            {% for skill in jd_skills %}
 
-                        <strong>Skills Matched</strong>
+                <li>{{ skill }}</li>
 
-                        <span id="hero-match">
-                            Waiting for analysis
-                        </span>
+            {% endfor %}
 
-                    </div>
+        </ul>
 
-                </div>
+    {% endif %}
 
 
+    <!-- Matched Skills -->
 
-                <!-- Score -->
+    {% if matched_skills %}
 
-                <div class="score-circle">
+        <h2>Matched Skills</h2>
 
-                    <span>ATS SCORE</span>
+        <ul>
 
-                    <strong id="hero-score">--</strong>
+            {% for skill in matched_skills %}
 
-                    <small>Analyze to calculate</small>
+                <li>✔ {{ skill }}</li>
 
-                </div>
+            {% endfor %}
 
+        </ul>
 
+    {% endif %}
 
-                <!-- Suggestion -->
 
-                <div class="floating-card card-two">
+    <!-- Missing Skills -->
 
-                    <i class="fa-solid fa-lightbulb"></i>
+    {% if missing_skills %}
 
-                    <div>
+        <h2>Missing Skills</h2>
 
-                        <strong>AI Suggestions</strong>
+        <ul>
 
-                        <span id="hero-suggestion">
-                            Available after analysis
-                        </span>
+            {% for skill in missing_skills %}
 
-                    </div>
+                <li>❌ {{ skill }}</li>
 
-                </div>
+            {% endfor %}
 
-            </div>
+        </ul>
 
-        </section>
+    {% endif %}
 
 
+    <hr>
 
-        <!-- =====================================================
-             ANALYZER
-        ====================================================== -->
 
-        <section id="analyze"
-                 class="analyzer-section">
+    <!-- ATS Score -->
 
+    {% if ats_score is defined %}
 
-            <div class="section-heading">
+        <h2>ATS Score</h2>
 
-                <div>
+        <h1>{{ ats_score }}%</h1>
 
-                    <p>GET STARTED</p>
 
-                    <h2>
-                        Analyze Your Resume
-                    </h2>
+        <h3>Score Breakdown</h3>
 
-                </div>
+        <p>
+            Skill Match: {{ skill_match }}%
+        </p>
 
+        <p>
+            Resume Sections: {{ section_score }}%
+        </p>
 
-                <span class="steps">
+        <p>
+            Contact Information: {{ contact_score }}%
+        </p>
 
-                    Step 1
-                    <i class="fa-solid fa-arrow-right"></i>
+    {% endif %}
 
-                    Step 2
-                    <i class="fa-solid fa-arrow-right"></i>
 
-                    AI Analysis
+    <!-- Resume Categories -->
 
-                </span>
+    {% if resume_categories %}
 
-            </div>
+        <h2>Resume Skill Categories</h2>
 
+        {% for category, skills in resume_categories.items() %}
 
+            <h3>{{ category }}</h3>
 
-            <!-- IMPORTANT:
-                 BOTH INPUTS ARE NOW INSIDE ONE FORM
-            -->
+            {% if skills %}
 
-            <form action="/"
-                  method="POST"
-                  enctype="multipart/form-data"
-                  id="analyze-form">
+                <ul>
 
+                    {% for skill in skills %}
 
-                <div class="analyzer-grid">
+                        <li>{{ skill }}</li>
 
+                    {% endfor %}
 
-                    <!-- =================================================
-                         RESUME UPLOAD
-                    ================================================== -->
+                </ul>
 
-                    <div class="glass-card">
+            {% else %}
 
-                        <div class="step-header">
+                <p>No skills found</p>
 
-                            <div class="step">
-                                01
-                            </div>
+            {% endif %}
 
-                            <div>
+        {% endfor %}
 
-                                <h3>
-                                    Upload Resume
-                                </h3>
+    {% endif %}
 
-                                <p>
-                                    Upload your PDF or DOCX resume
-                                </p>
 
-                            </div>
+    <!-- JD Categories -->
 
-                        </div>
+    {% if jd_categories %}
 
+        <h2>JD Skill Categories</h2>
 
+        {% for category, skills in jd_categories.items() %}
 
-                        <!-- Drop Zone -->
+            <h3>{{ category }}</h3>
 
-                        <div class="drop-zone"
-                             id="dropZone">
+            {% if skills %}
 
-                            <div class="upload-icon">
+                <ul>
 
-                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                    {% for skill in skills %}
 
-                            </div>
+                        <li>{{ skill }}</li>
 
+                    {% endfor %}
 
-                            <h3>
-                                Drag & Drop your resume
-                            </h3>
+                </ul>
 
+            {% else %}
 
-                            <p>
-                                or click below to browse
-                            </p>
+                <p>No skills found</p>
 
+            {% endif %}
 
-                            <label for="resume"
-                                   class="browse-btn">
+        {% endfor %}
 
-                                <i class="fa-solid fa-folder-open"></i>
+    {% endif %}
 
-                                Choose Resume
 
-                            </label>
+    <!-- Suggestions -->
 
+    {% if suggestions_list %}
 
-                            <!-- SINGLE FILE INPUT -->
+        <hr>
 
-                            <input type="file"
-                                   id="resume"
-                                   name="resume"
-                                   accept=".pdf,.doc,.docx"
-                                   hidden>
+        <h2>Suggestions</h2>
 
+        <ul>
 
-                            <small>
-                                PDF, DOC or DOCX • Max 10MB
-                            </small>
+            {% for item in suggestions_list %}
 
-                        </div>
+                <li>✔ {{ item }}</li>
 
+            {% endfor %}
 
+        </ul>
 
-                        <!-- File Preview -->
+    {% endif %}
 
-                        <div id="file-preview"
-                             class="file-preview">
-
-                            <div class="file-icon">
-
-                                <i class="fa-solid fa-file-lines"></i>
-
-                            </div>
-
-
-                            <div class="file-details">
-
-                                <strong id="file-name">
-                                    No resume selected
-                                </strong>
-
-                                <span id="file-size">
-                                    Choose a resume to continue
-                                </span>
-
-                            </div>
-
-
-                            <button type="button"
-                                    id="remove-file"
-                                    class="remove-file"
-                                    title="Remove resume">
-
-                                <i class="fa-solid fa-xmark"></i>
-
-                            </button>
-
-                        </div>
-
-                    </div>
-
-
-
-                    <!-- =================================================
-                         JOB DESCRIPTION
-                    ================================================== -->
-
-                    <div class="glass-card">
-
-                        <div class="step-header">
-
-                            <div class="step">
-                                02
-                            </div>
-
-                            <div>
-
-                                <h3>
-                                    Job Description
-                                </h3>
-
-                                <p>
-                                    Paste the job you're applying for
-                                </p>
-
-                            </div>
-
-                        </div>
-
-
-
-                        <textarea
-                            name="job_description"
-                            id="job-description"
-                            maxlength="5000"
-                            placeholder="Paste the job description here...
-
-Example:
-
-We are looking for a Python Backend Developer with experience in Flask, REST APIs, SQL, Git and Docker.
-
-Responsibilities:
-• Develop backend applications
-• Build REST APIs
-• Work with SQL databases
-• Use Git and Docker
-• Write clean and maintainable code..."
-                            required></textarea>
-
-
-
-                        <div class="textarea-bottom">
-
-                            <span>
-
-                                <i class="fa-solid fa-circle-info"></i>
-
-                                Include responsibilities and required skills
-
-                            </span>
-
-
-                            <strong id="counter">
-                                0 / 5000
-                            </strong>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-
-                <!-- =================================================
-                     ANALYZE BUTTON
-                ================================================== -->
-
-                <div class="analyze-area">
-
-                    <button
-                        type="submit"
-                        class="analyze-button"
-                        id="analyze-button">
-
-                        <i class="fa-solid fa-wand-magic-sparkles"></i>
-
-                        Analyze Resume
-
-                        <i class="fa-solid fa-arrow-right"></i>
-
-                    </button>
-
-
-                    <p>
-
-                        <i class="fa-solid fa-shield-halved"></i>
-
-                        Your resume is processed securely for analysis.
-
-                    </p>
-
-                </div>
-
-            </form>
-
-        </section>
-
-
-
-        <!-- =====================================================
-             FEATURES
-        ====================================================== -->
-
-        <section class="features"
-                 id="features">
-
-
-            <div class="feature">
-
-                <div class="feature-icon">
-
-                    <i class="fa-solid fa-chart-pie"></i>
-
-                </div>
-
-                <div>
-
-                    <h3>
-                        ATS Score
-                    </h3>
-
-                    <p>
-                        Know how your resume performs
-                        against ATS systems.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-
-            <div class="feature">
-
-                <div class="feature-icon">
-
-                    <i class="fa-solid fa-code"></i>
-
-                </div>
-
-                <div>
-
-                    <h3>
-                        Skill Matching
-                    </h3>
-
-                    <p>
-                        Find skills that match the
-                        job description.
-                    </p>
-
-                </div>
-
-            </div>
-
-
-
-            <div class="feature">
-
-                <div class="feature-icon">
-
-                    <i class="fa-solid fa-brain"></i>
-
-                </div>
-
-                <div>
-
-                    <h3>
-                        AI Suggestions
-                    </h3>
-
-                    <p>
-                        Get actionable recommendations
-                        to improve your resume.
-                    </p>
-
-                </div>
-
-            </div>
-
-        </section>
-
-
-
-        <!-- =====================================================
-             FOOTER
-        ====================================================== -->
-
-        <footer id="footer">
-
-            <span>
-                © 2026 AI Resume Analyzer
-            </span>
-
-            <span>
-                Built with Python + Flask + AI
-            </span>
-
-        </footer>
-
-    </main>
-
-</div>
-
-
-
-<!-- JAVASCRIPT -->
-
-<script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
 </body>
 

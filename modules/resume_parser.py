@@ -3,9 +3,54 @@ from docx import Document
 import re
 
 SKILLS = [
-    "Python", "Flask", "SQL", "Git", "Docker",
-    "Java", "C++", "JavaScript", "HTML", "CSS",
-    "React", "Node.js", "MongoDB", "MySQL"
+    "Python",
+    "Flask",
+    "SQL",
+    "Git",
+    "Docker",
+    "Java",
+    "C++",
+    "JavaScript",
+    "HTML",
+    "CSS",
+    "React",
+    "Node.js",
+    "MongoDB",
+    "MySQL",
+    "AWS",
+    "C#",
+    "PHP",
+    "Ruby",
+    "Swift",
+    "Kotlin",
+    "TypeScript",
+    "Angular",
+    "Vue.js",
+    "Django",
+    "Spring",
+    "Laravel",
+    "Express.js",
+    "GraphQL",
+    "RESTful APIs",
+    "REST API",
+    "Machine Learning",
+    "Deep Learning",
+    "Data Analysis",
+    "Data Visualization",
+    "Natural Language Processing",
+    "Computer Vision",
+    "DevOps",
+    "CI/CD",
+    "Agile Methodologies",
+    "Scrum",
+    "Kanban",
+    "Project Management",
+    "PostgreSQL",
+    "Redis",
+    "Kubernetes",
+    "Terraform",
+    "Ansible",
+    "Jenkins",
 ]
 
 def extract_text_from_file(file_path):
@@ -31,7 +76,7 @@ def extract_text_from_pdf(pdf_path):
 
 def extract_email(text):
 
-    pattern = r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+    pattern = r"[a-zA-Z0-9.\_%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
 
     email = re.search(pattern, text)
 
@@ -106,24 +151,10 @@ def extract_name(text):
 
 
 
-def extract_skill(text):
-    found = []
-
-    text = text.lower()
-
-    for skill in SKILLS:
-        if skill.lower() in text:
-            found.append(skill)
-
-    return found
-
-
-
-
 
 def extract_education(text):
 
-    pattern = r"EDUCATION\s*(.*?)(?=EXPERIENCE|CERTIFICATIONS|ACHIEVEMENTS|$)"
+    pattern = r"EDUCATION\s*(.*?)(?=PROJECTS|EXPERIENCE|CERTIFICATIONS|ACHIEVEMENTS|SKILLS|$)"
 
     education = re.search(
         pattern,
@@ -133,6 +164,22 @@ def extract_education(text):
 
     if education:
         return education.group(1).strip()
+
+    return None
+
+
+def extract_projects(text):
+
+    pattern = r"PROJECTS\s*(.*?)(?=CERTIFICATIONS|EXPERIENCE|EDUCATION|ACHIEVEMENTS|$)"
+
+    projects = re.search(
+        pattern,
+        text,
+        re.IGNORECASE | re.DOTALL
+    )
+
+    if projects:
+        return projects.group(1).strip()
 
     return None
 
@@ -146,15 +193,15 @@ def extract_resume(file_path):
     name = extract_name(text)
     email = extract_email(text)
     phone = extract_phone(text)
-    skill = extract_skill(text)
     edu = extract_education(text)
+    projects = extract_projects(text)
     data = {
         "name":name,
         "email":email,
         "phone":phone,
-        "skill":skill,
         "education":edu,
-
+        "projects":projects,
+        "text":text
     }
     return data
 

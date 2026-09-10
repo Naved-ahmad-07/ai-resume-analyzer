@@ -8,6 +8,7 @@ from modules.ats_calculator import calculate_ats_score, calculate_contact_score,
 from modules.suggestions import generate_suggestions 
 app = Flask(__name__)
 upload_folder = "uploads"
+os.makedirs(upload_folder, exist_ok=True)
 allowed_extention = {"pdf","docx"}
 app.config["upload_folder"] = upload_folder
 def allowed_file(filename):
@@ -18,9 +19,14 @@ def allowed_file(filename):
 @app.route("/", methods=["GET","POST"])
 def home():
     if request.method == "POST":
-        uploaded_file =  request.files["Resume"]
-        job_description = request.form["job_description"]
-        if uploaded_file.filename == "":
+        uploaded_file = request.files.get("Resume")
+        job_description = request.form.get("job_description", "").strip()
+        if not job_description:
+            return render_template(
+                "index.html",
+                message="Please enter a job description."
+            )
+        if uploaded_file is None or uploaded_file.filename == "":
             return render_template (
                 "index.html",
                 message="Please select a file."
@@ -34,16 +40,15 @@ def home():
         file_path = os.path.join(app.config["upload_folder"],filename)
         uploaded_file.save(file_path)
         resume_data = extract_resume(file_path)
-        resume_text = extract_text_from_file(file_path)
-        result = match_skills(resume_text,job_description)
+        result = match_skills(resume_data,job_description)
         skill_match = calculate_skill_match(result)
 
-        section_score = calculate_section_score(resume_text)
+        section_score = calculate_section_score(resume_data)
 
-        contact_score = calculate_contact_score(resume_text)
+        contact_score = calculate_contact_score(resume_data)
         score = calculate_ats_score(skill_match, section_score, contact_score)
         result.update(score)
-        suggestions = generate_suggestions(result,resume_text)
+        suggestions = generate_suggestions(result,resume_data,score.get("ats_score", 0))
         suggestions_list = suggestions
         return render_template(
         "index.html",
