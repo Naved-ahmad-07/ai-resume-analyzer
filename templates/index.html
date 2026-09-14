@@ -1,411 +1,296 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!DOCTYPE html> 
+<html lang="en"> 
+ 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
     <title>AI Resume Analyzer</title>
-</head>
-
-
-<body>
-
-<div class="app">
-
-    <!-- =====================================================
-         SIDEBAR
-    ====================================================== -->
-
-    <aside class="sidebar">
-
-        <!-- Logo -->
-
-        <div class="logo">
-
-            <div class="logo-box">
-                <i class="fa-solid fa-file-circle-check"></i>
-            </div>
-
-            <div class="logo-text">
-                <h2>AI Resume</h2>
-                <span>Analyzer</span>
-            </div>
-
-        </div>
-
-
-        <!-- Navigation -->
-
-        <nav class="navigation">
-
-            <a href="#dashboard"
-               class="nav-link active">
-
-                <i class="fa-solid fa-house"></i>
-
-                <span>Dashboard</span>
-
-            </a>
-
-
-            <a href="#analyze"
-               class="nav-link">
-
-                <i class="fa-solid fa-file-circle-plus"></i>
-
-                <span>Analyze Resume</span>
-
-            </a>
-
-
-            <a href="#features"
-               class="nav-link">
-
-                <i class="fa-solid fa-clock-rotate-left"></i>
-
-                <span>History</span>
-
-            </a>
-
-
-            <a href="#features"
-               class="nav-link">
-
-                <i class="fa-solid fa-layer-group"></i>
-
-                <span>Templates</span>
-
-            </a>
-
-
-            <a href="#footer"
-               class="nav-link">
-
-                <i class="fa-solid fa-gear"></i>
-
-                <span>Settings</span>
-
-            </a>
-
-        </nav>
-
-
-        <!-- Pro Tip -->
-
-        <div class="pro-tip">
-
-            <div class="tip-icon">
-                <i class="fa-solid fa-wand-magic-sparkles"></i>
-            </div>
-
-            <h3>Pro Tip</h3>
-
-            <p>
-                Tailor your resume according to the job description
-                to improve your ATS score.
-            </p>
-
-        </div>
-
-
-        <!-- User -->
-
-        <div class="user">
-
-            <div class="avatar">
-                NA
-            </div>
-
-            <div class="user-info">
-
-                <strong>Nashra Absar</strong>
-
-                <span>Resume Analyzer</span>
-
-            </div>
-
-        </div>
-
-    </aside>
-
-
-
-    <!-- =====================================================
-         MAIN CONTENT
-    ====================================================== -->
-
-    <main class="main"
-          id="dashboard">
-
-
-        <!-- HEADER -->
-
-        <header class="header">
-
-            <div>
-
-                <p class="welcome">
-                    WELCOME BACK 👋
-                </p>
-
-                <h1>
-                    AI Resume Analyzer
-                </h1>
-
-                <p class="subtitle">
-                    Analyze your resume and discover how well it
-                    matches your dream job.
-                </p>
-
-            </div>
-
-
-            <button class="new-btn"
-                    type="button"
-                    onclick="scrollToAnalyzer()">
-
-                <i class="fa-solid fa-plus"></i>
-
-                New Analysis
-
-            </button>
-
-    </form>
-
-
-    <hr>
-
-
-    <!-- Message -->
-
-    {% if message %}
-
-        <p>{{ message }}</p>
-
-    {% endif %}
-
-
-    <!-- Resume Information -->
-
-    {% if resume_data %}
-
-        <h2>Resume Information</h2>
-
-        <p>
-            <strong>Name:</strong>
-            {{ resume_data.get("name") or "Not Found" }}
-        </p>
-
-        <p>
-            <strong>Email:</strong>
-            {{ resume_data.get("email") or "Not Found" }}
-        </p>
-
-        <p>
-            <strong>Phone:</strong>
-            {{ resume_data.get("phone") or "Not Found" }}
-        </p>
-
-        <p>
-            <strong>Education:</strong>
-            {{ resume_data.get("education") or "Not Found" }}
-        </p>
-
-    {% endif %}
-
-
-    <!-- Resume Skills -->
-
-    {% if resume_data and resume_data.get("skill") %}
-
-        <h2>Detected Resume Skills</h2>
-
-        <ul>
-
-            {% for skill in resume_data.get("skill") %}
-
-                <li>✔ {{ skill }}</li>
-
-            {% endfor %}
-
-        </ul>
-
-    {% endif %}
-
-
-    <!-- JD Skills -->
-
-    {% if jd_skills %}
-
-        <h2>Job Description Skills</h2>
-
-        <ul>
-
-            {% for skill in jd_skills %}
-
-                <li>{{ skill }}</li>
-
-            {% endfor %}
-
-        </ul>
-
-    {% endif %}
-
-
-    <!-- Matched Skills -->
-
-    {% if matched_skills %}
-
-        <h2>Matched Skills</h2>
-
-        <ul>
-
-            {% for skill in matched_skills %}
-
-                <li>✔ {{ skill }}</li>
-
-            {% endfor %}
-
-        </ul>
-
-    {% endif %}
-
-
-    <!-- Missing Skills -->
-
-    {% if missing_skills %}
-
-        <h2>Missing Skills</h2>
-
-        <ul>
-
-            {% for skill in missing_skills %}
-
-                <li>❌ {{ skill }}</li>
-
-            {% endfor %}
-
-        </ul>
-
-    {% endif %}
-
-
-    <hr>
-
-
-    <!-- ATS Score -->
-
-    {% if ats_score is defined %}
-
-        <h2>ATS Score</h2>
-
-        <h1>{{ ats_score }}%</h1>
-
-
-        <h3>Score Breakdown</h3>
-
-        <p>
-            Skill Match: {{ skill_match }}%
-        </p>
-
-        <p>
-            Resume Sections: {{ section_score }}%
-        </p>
-
-        <p>
-            Contact Information: {{ contact_score }}%
-        </p>
-
-    {% endif %}
-
-
-    <!-- Resume Categories -->
-
-    {% if resume_categories %}
-
-        <h2>Resume Skill Categories</h2>
-
-        {% for category, skills in resume_categories.items() %}
-
-            <h3>{{ category }}</h3>
-
-            {% if skills %}
-
-                <ul>
-
-                    {% for skill in skills %}
-
-                        <li>{{ skill }}</li>
-
-                    {% endfor %}
-
-                </ul>
-
-            {% else %}
-
-                <p>No skills found</p>
-
-            {% endif %}
-
-        {% endfor %}
-
-    {% endif %}
-
-
-    <!-- JD Categories -->
-
-    {% if jd_categories %}
-
-        <h2>JD Skill Categories</h2>
-
-        {% for category, skills in jd_categories.items() %}
-
-            <h3>{{ category }}</h3>
-
-            {% if skills %}
-
-                <ul>
-
-                    {% for skill in skills %}
-
-                        <li>{{ skill }}</li>
-
-                    {% endfor %}
-
-                </ul>
-
-            {% else %}
-
-                <p>No skills found</p>
-
-            {% endif %}
-
-        {% endfor %}
-
-    {% endif %}
-
-
-    <!-- Suggestions -->
-
-    {% if suggestions_list %}
-
-        <hr>
-
-        <h2>Suggestions</h2>
-
-        <ul>
-
-            {% for item in suggestions_list %}
-
-                <li>✔ {{ item }}</li>
-
-            {% endfor %}
-
-        </ul>
-
-    {% endif %}
-
-
-</body>
-
-</html>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head> 
+ 
+<body> 
+ 
+    <hr> 
+ 
+    <h1 style="text-align: center;"> 
+        AI Resume Analyzer 
+    </h1> 
+ 
+    <hr> 
+ 
+ 
+    <!-- Upload Form --> 
+ 
+    <form action="/" method="post" enctype="multipart/form-data"> 
+ 
+        <h3>Choose Resume</h3> 
+ 
+        <input 
+            type="file" 
+            name="Resume" 
+            id="Resume" 
+            accept=".pdf,.docx" 
+            required 
+        > 
+ 
+        <br><br> 
+ 
+        <label> 
+            <strong>Paste Job Description</strong> 
+        </label> 
+ 
+        <br> 
+ 
+        <textarea 
+            name="job_description" 
+            rows="8" 
+            cols="60" 
+            placeholder="Paste the Job Description here..." 
+            required 
+        ></textarea> 
+ 
+        <br><br> 
+ 
+        <button type="submit"> 
+            Analyze Resume 
+        </button> 
+ 
+    </form> 
+ 
+ 
+    <hr> 
+ 
+ 
+    <!-- Message --> 
+ 
+    {% if message %} 
+ 
+        <p>{{ message }}</p> 
+ 
+    {% endif %} 
+ 
+ 
+    <!-- Resume Information --> 
+ 
+    {% if resume_data %} 
+ 
+        <h2>Resume Information</h2> 
+ 
+        <p> 
+            <strong>Name:</strong> 
+            {{ resume_data.get("name") or "Not Found" }} 
+        </p> 
+ 
+        <p> 
+            <strong>Email:</strong> 
+            {{ resume_data.get("email") or "Not Found" }} 
+        </p> 
+ 
+        <p> 
+            <strong>Phone:</strong> 
+            {{ resume_data.get("phone") or "Not Found" }} 
+        </p> 
+ 
+        <p> 
+            <strong>Education:</strong> 
+            {{ resume_data.get("education") or "Not Found" }} 
+        </p> 
+ 
+    {% endif %} 
+ 
+ 
+    <!-- Resume Skills --> 
+ 
+    {% if resume_data and resume_data.get("skill") %} 
+ 
+        <h2>Detected Resume Skills</h2> 
+ 
+        <ul> 
+ 
+            {% for skill in resume_data.get("skill") %} 
+ 
+                <li>✔ {{ skill }}</li> 
+ 
+            {% endfor %} 
+ 
+        </ul> 
+ 
+    {% endif %} 
+ 
+ 
+    <!-- JD Skills --> 
+ 
+    {% if jd_skills %} 
+ 
+        <h2>Job Description Skills</h2> 
+ 
+        <ul> 
+ 
+            {% for skill in jd_skills %} 
+ 
+                <li>{{ skill }}</li> 
+ 
+            {% endfor %} 
+ 
+        </ul> 
+ 
+    {% endif %} 
+ 
+ 
+    <!-- Matched Skills --> 
+ 
+    {% if matched_skills %} 
+ 
+        <h2>Matched Skills</h2> 
+ 
+        <ul> 
+ 
+            {% for skill in matched_skills %} 
+ 
+                <li>✔ {{ skill }}</li> 
+ 
+            {% endfor %} 
+ 
+        </ul> 
+ 
+    {% endif %} 
+ 
+ 
+    <!-- Missing Skills --> 
+ 
+    {% if missing_skills %} 
+ 
+        <h2>Missing Skills</h2> 
+ 
+        <ul> 
+ 
+            {% for skill in missing_skills %} 
+ 
+                <li>❌ {{ skill }}</li> 
+ 
+            {% endfor %} 
+ 
+        </ul> 
+ 
+    {% endif %} 
+ 
+ 
+    <hr> 
+ 
+ 
+    <!-- ATS Score --> 
+ 
+    {% if ats_score is defined %} 
+ 
+        <h2>ATS Score</h2> 
+ 
+        <h1>{{ ats_score }}%</h1> 
+ 
+ 
+        <h3>Score Breakdown</h3> 
+ 
+        <p> 
+            Skill Match: {{ skill_match }}% 
+        </p> 
+ 
+        <p> 
+            Resume Sections: {{ section_score }}% 
+        </p> 
+ 
+        <p> 
+            Contact Information: {{ contact_score }}% 
+        </p> 
+ 
+    {% endif %} 
+ 
+ 
+    <!-- Resume Categories --> 
+ 
+    {% if resume_categories %} 
+ 
+        <h2>Resume Skill Categories</h2> 
+ 
+        {% for category, skills in resume_categories.items() %} 
+ 
+            <h3>{{ category }}</h3> 
+ 
+            {% if skills %} 
+ 
+                <ul> 
+ 
+                    {% for skill in skills %} 
+ 
+                        <li>{{ skill }}</li> 
+ 
+                    {% endfor %} 
+ 
+                </ul> 
+ 
+            {% else %} 
+ 
+                <p>No skills found</p> 
+ 
+            {% endif %} 
+ 
+        {% endfor %} 
+ 
+    {% endif %} 
+ 
+ 
+    <!-- JD Categories --> 
+ 
+    {% if jd_categories %} 
+ 
+        <h2>JD Skill Categories</h2> 
+ 
+        {% for category, skills in jd_categories.items() %} 
+ 
+            <h3>{{ category }}</h3> 
+ 
+            {% if skills %} 
+ 
+                <ul> 
+ 
+                    {% for skill in skills %} 
+ 
+                        <li>{{ skill }}</li> 
+ 
+                    {% endfor %} 
+ 
+                </ul> 
+ 
+            {% else %} 
+ 
+                <p>No skills found</p> 
+ 
+            {% endif %} 
+ 
+        {% endfor %} 
+ 
+    {% endif %} 
+ 
+ 
+    <!-- Suggestions --> 
+ 
+    {% if suggestions_list %} 
+ 
+        <hr> 
+ 
+        <h2>Suggestions</h2> 
+ 
+        <ul> 
+ 
+            {% for item in suggestions_list %} 
+ 
+                <li>✔ {{ item }}</li> 
+ 
+            {% endfor %} 
+ 
+        </ul> 
+ 
+    {% endif %} 
+ 
+        <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body> 
+ 
+</html> 
