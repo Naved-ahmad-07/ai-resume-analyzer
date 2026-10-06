@@ -1,157 +1,418 @@
-* {
+/* ==========================================================
+   AI Resume Analyzer - style.css
+   Place in: static/style.css
+   Works with the existing markup (no class names required).
+   ========================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&display=swap");
+
+/* ---------- Design tokens ---------- */
+:root {
+    --bg: #f3f6fa;
+    --surface: #ffffff;
+    --ink: #14213d;
+    --ink-soft: #52607a;
+    --line: #dce3ed;
+    --accent: #0f766e;
+    --accent-strong: #0b5a54;
+    --accent-tint: #e3f4f2;
+    --focus: #2563eb;
+    --radius: 10px;
+    --shadow: 0 1px 2px rgba(20, 33, 61, 0.06), 0 8px 24px rgba(20, 33, 61, 0.05);
+    --font: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #0e1626;
+        --surface: #16213a;
+        --ink: #e8edf6;
+        --ink-soft: #9fb0cc;
+        --line: #2a3a5c;
+        --accent: #2dd4bf;
+        --accent-strong: #5eead4;
+        --accent-tint: #123a3c;
+        --focus: #7aa7ff;
+        --shadow: none;
+    }
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
 body {
-    margin: 0;
-    padding: 30px;
-    font-family: Arial, sans-serif;
-    background: #f4f7fb;
-    color: #1f2937;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 40px 20px 72px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 16px;
+    line-height: 1.6;
 }
 
+/* ---------- Dividers ---------- */
 hr {
-    border: none;
     height: 1px;
-    background: #dbe2ea;
-    margin: 20px 0;
+    margin: 32px 0;
+    border: 0;
+    background: var(--line);
 }
 
-h1 {
-    color: #1d4ed8;
-    margin-bottom: 10px;
+/* ---------- Headings ---------- */
+h1,
+h2,
+h3 {
+    margin: 0;
+    line-height: 1.25;
+    color: var(--ink);
+}
+
+/* Page title (the h1 that follows the first hr) */
+hr + h1 {
+    font-size: clamp(1.9rem, 4vw, 2.6rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
 }
 
 h2 {
-    color: #1e3a8a;
-    margin-top: 30px;
+    margin: 40px 0 16px;
+    padding-left: 14px;
+    border-left: 4px solid var(--accent);
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
 }
 
 h3 {
-    color: #374151;
+    margin: 22px 0 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink-soft);
 }
 
+/* ---------- Upload form (card) ---------- */
 form {
-    max-width: 800px;
-    margin: 30px auto;
-    padding: 30px;
-    background: white;
-    border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    padding: 28px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+form h3 {
+    margin-top: 0;
+    color: var(--ink);
+}
+
+label,
+label strong {
+    font-weight: 600;
+}
+
+form br {
+    display: none; /* spacing handled by margins below */
+}
+
+input[type="file"],
+textarea {
+    display: block;
+    width: 100%;
+    margin: 8px 0 22px;
+    font: inherit;
+    color: var(--ink);
 }
 
 input[type="file"] {
-    width: 100%;
-    padding: 12px;
-    border: 2px dashed #93c5fd;
-    border-radius: 8px;
-    background: #eff6ff;
+    padding: 14px;
+    background: var(--bg);
+    border: 1.5px dashed var(--line);
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+input[type="file"]:hover {
+    border-color: var(--accent);
+    background: var(--accent-tint);
+}
+
+input[type="file"]::file-selector-button {
+    margin-right: 14px;
+    padding: 8px 16px;
+    font: inherit;
+    font-weight: 600;
+    color: var(--accent-strong);
+    background: var(--accent-tint);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
     cursor: pointer;
 }
 
 textarea {
-    width: 100%;
-    margin-top: 10px;
-    padding: 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
+    min-height: 180px;
+    padding: 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
     resize: vertical;
-    font-family: Arial, sans-serif;
-    font-size: 14px;
+    line-height: 1.5;
 }
 
-textarea:focus,
-input[type="file"]:focus {
-    outline: none;
-    border-color: #2563eb;
+textarea::placeholder {
+    color: var(--ink-soft);
+    opacity: 0.8;
 }
 
-button {
+/* The textarea has cols="60"; force it to fill the card */
+textarea[cols] {
     width: 100%;
-    padding: 13px;
-    border: none;
+}
+
+button[type="submit"] {
+    display: inline-block;
+    padding: 12px 28px;
+    font: inherit;
+    font-weight: 600;
+    color: #ffffff;
+    background: var(--accent);
+    border: 0;
     border-radius: 8px;
-    background: #2563eb;
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
     cursor: pointer;
-    transition: 0.2s;
+    transition: background 0.15s ease, transform 0.05s ease;
 }
 
-button:hover {
-    background: #1d4ed8;
-    transform: translateY(-1px);
+button[type="submit"]:hover {
+    background: var(--accent-strong);
 }
 
-body > *:not(form):not(hr) {
-    max-width: 1000px;
-    margin-left: auto;
-    margin-right: auto;
+button[type="submit"]:active {
+    transform: translateY(1px);
 }
 
-p,
+@media (prefers-color-scheme: dark) {
+    button[type="submit"] {
+        color: #06201e;
+    }
+}
+
+/* ---------- Focus (keyboard accessibility) ---------- */
+:is(input, textarea, button):focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
+textarea:focus {
+    border-color: var(--accent);
+}
+
+/* ---------- Message banner (paragraph directly after an hr) ---------- */
+hr + p {
+    margin: 0 0 8px;
+    padding: 14px 18px;
+    background: var(--accent-tint);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    color: var(--ink);
+    font-weight: 500;
+}
+
+/* ---------- Resume information ---------- */
+p {
+    margin: 0 0 10px;
+}
+
+p strong {
+    display: inline-block;
+    min-width: 96px;
+    color: var(--ink-soft);
+    font-weight: 600;
+}
+
+/* ---------- Skill lists as tags ---------- */
 ul {
-    line-height: 1.7;
-}
-
-ul {
-    padding-left: 25px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 8px;
+    padding: 0;
+    list-style: none;
 }
 
 li {
-    margin: 6px 0;
+    padding: 6px 14px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.92rem;
+    line-height: 1.4;
 }
 
-/* Result sections */
-
-body > h2,
-body > h3,
-body > p,
-body > ul {
-    background: white;
-    padding: 15px 20px;
-    border-radius: 8px;
+/* Suggestions read better as full-width rows, not tags */
+hr + h2 + ul {
+    flex-direction: column;
+    gap: 10px;
 }
 
-/* ATS Score */
-
-body > h1:nth-of-type(2) {
-    text-align: center;
-    font-size: 50px;
-    color: #16a34a;
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
+hr + h2 + ul li {
+    padding: 14px 18px;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    line-height: 1.55;
 }
 
-/* Suggestions */
-
-li {
-    color: #374151;
+/* ---------- ATS score ---------- */
+/* The large number: the h1 that follows the "ATS Score" h2 */
+h2 + h1 {
+    display: inline-block;
+    margin: 4px 0 8px;
+    font-size: clamp(3.5rem, 12vw, 5.5rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
 }
 
-/* Mobile */
+/* Score breakdown rows */
+h1 + h3 + p,
+h1 + h3 + p ~ p {
+    display: flex;
+    justify-content: space-between;
+    max-width: 420px;
+    margin: 0;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-weight: 500;
+}
 
+/* ---------- Responsive ---------- */
 @media (max-width: 600px) {
-
     body {
-        padding: 15px;
+        padding: 24px 14px 56px;
     }
 
     form {
         padding: 20px;
     }
 
-    textarea {
+    button[type="submit"] {
         width: 100%;
     }
 
-    h1 {
-        font-size: 28px;
+    p strong {
+        display: block;
+        min-width: 0;
+    }
+}
+
+/* ---------- Respect reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}
+
+/* ==========================================================
+   Additions for script.js
+   ========================================================== */
+
+/* Hints under the file input and textarea */
+.field-hint {
+    min-height: 1.4em;
+    margin: -14px 0 22px;
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+}
+
+.field-hint:empty {
+    min-height: 0;
+    margin: 0 0 8px;
+}
+
+.field-hint.is-error {
+    color: #b42318;
+    font-weight: 500;
+}
+
+@media (prefers-color-scheme: dark) {
+    .field-hint.is-error {
+        color: #ff8a80;
+    }
+}
+
+/* Drag and drop highlight */
+input[type="file"].is-dragover {
+    border-color: var(--accent);
+    background: var(--accent-tint);
+}
+
+/* Disabled submit button (while analyzing) */
+button[type="submit"]:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+/* ATS score color by range */
+h2 + h1.score-high {
+    color: #15803d;
+}
+
+h2 + h1.score-mid {
+    color: #b45309;
+}
+
+h2 + h1.score-low {
+    color: #b42318;
+}
+
+@media (prefers-color-scheme: dark) {
+    h2 + h1.score-high {
+        color: #4ade80;
     }
 
-    h2 {
-        font-size: 21px;
+    h2 + h1.score-mid {
+        color: #fbbf24;
+    }
+
+    h2 + h1.score-low {
+        color: #ff8a80;
+    }
+}
+
+/* Matched skills: green tags */
+ul.matched-skills li {
+    background: #e8f6ee;
+    border-color: #86d3a3;
+    color: #14532d;
+}
+
+/* Missing skills: red tags */
+ul.missing-skills li {
+    background: #fdeceb;
+    border-color: #f1a9a3;
+    color: #7a1d15;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+    ul.matched-skills li {
+        background: #12331f;
+        border-color: #2f7a4b;
+        color: #b7f0cb;
+    }
+
+    ul.missing-skills li {
+        background: #3a1816;
+        border-color: #8a3a34;
+        color: #ffc9c4;
     }
 }

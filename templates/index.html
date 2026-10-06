@@ -143,7 +143,7 @@
  
         <h2>Matched Skills</h2> 
  
-        <ul> 
+        <ul class="matched-skills"> 
  
             {% for skill in matched_skills %} 
  
@@ -162,7 +162,7 @@
  
         <h2>Missing Skills</h2> 
  
-        <ul> 
+        <ul class="missing-skills"> 
  
             {% for skill in missing_skills %} 
  
@@ -289,7 +289,6 @@
         </ul> 
  
     {% endif %} 
- 
         <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body> 
  
