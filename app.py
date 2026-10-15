@@ -6,7 +6,9 @@ from modules.resume_parser import extract_resume,extract_text_from_file
 from modules.skill_matcher import match_skills
 from modules.ats_calculator import calculate_ats_score, calculate_contact_score, calculate_section_score, calculate_skill_match
 from modules.suggestions import generate_suggestions 
+from database import create_table, save_analysis, get_analysis_history
 app = Flask(__name__)
+create_table()
 upload_folder = "uploads"
 os.makedirs(upload_folder, exist_ok=True)
 allowed_extention = {"pdf","docx"}
@@ -50,6 +52,15 @@ def home():
         result.update(score)
         suggestions = generate_suggestions(result,resume_data,score.get("ats_score", 0))
         suggestions_list = suggestions
+        
+        save_analysis(
+        candidate_name=resume_data.get("name", "Unknown"),
+        email=resume_data.get("email", ""),
+        ats_score=score.get("ats_score", 0),
+        matched_skills=result.get("matched_skills", []),
+        missing_skills=result.get("missing_skills", [])
+        )
+        
         return render_template(
         "index.html",
 
@@ -78,5 +89,9 @@ def home():
         suggestions_list=suggestions_list
     )
     return render_template("index.html")
+@app.route("/history")
+def history():
+    records = get_analysis_history()
+    return render_template("history.html", records=records)
 if __name__== "__main__":
     app.run(debug=True)

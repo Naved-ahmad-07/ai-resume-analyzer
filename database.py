@@ -47,8 +47,23 @@ def save_analysis(candidate_name, email, ats_score,
         ", ".join(missing_skills)
     ))
 
+
     conn.commit()
     conn.close()
+def get_analysis_history():
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT id, candidate_name, email, ats_score, created_at
+        FROM analysis_history
+        ORDER BY id DESC
+    """)
+
+    records = cursor.fetchall()
+    conn.close()
+
+    return records
 if __name__ == "__main__":
     create_table()
     print("Database and table created successfully.")
