@@ -1,12 +1,12 @@
 
-from flask import Flask,render_template,request
+from flask import Flask,render_template,request,redirect
 import os
 from werkzeug.utils import secure_filename
 from modules.resume_parser import extract_resume,extract_text_from_file
 from modules.skill_matcher import match_skills
 from modules.ats_calculator import calculate_ats_score, calculate_contact_score, calculate_section_score, calculate_skill_match
 from modules.suggestions import generate_suggestions 
-from database import create_table, save_analysis, get_analysis_history
+from database import create_table, save_analysis, get_analysis_history, delete_analysis, get_analysis_stats
 app = Flask(__name__)
 create_table()
 upload_folder = "uploads"
@@ -92,6 +92,11 @@ def home():
 @app.route("/history")
 def history():
     records = get_analysis_history()
-    return render_template("history.html", records=records)
+    stats = get_analysis_stats()
+    return render_template("history.html", records=records, stats=stats)
+@app.route("/delete/<int:analysis_id>", methods=["POST"])
+def delete_history(analysis_id):
+    delete_analysis(analysis_id)
+    return redirect("/history")
 if __name__== "__main__":
     app.run(debug=True)

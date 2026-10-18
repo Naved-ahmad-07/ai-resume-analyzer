@@ -64,6 +64,35 @@ def get_analysis_history():
     conn.close()
 
     return records
+
+def get_analysis_stats():
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT
+            COUNT(*),
+            COALESCE(ROUND(AVG(ats_score), 1), 0),
+            COALESCE(MAX(ats_score), 0)
+        FROM analysis_history
+    """)
+
+    stats = cursor.fetchone()
+    conn.close()
+
+    return stats
+
+def delete_analysis(analysis_id):
+    conn = get_connection()
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "DELETE FROM analysis_history WHERE id = ?",
+        (analysis_id,)
+    )
+
+    conn.commit()
+    conn.close()
 if __name__ == "__main__":
     create_table()
     print("Database and table created successfully.")

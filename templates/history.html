@@ -5,37 +5,207 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Analysis History</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            margin: 0;
+            padding: 30px;
+            color: #1f2937;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .back-link {
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            padding: 11px 16px;
+            border-radius: 6px;
+        }
+
+        .table-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            box-shadow: 0 3px 12px #0000000d;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 650px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        th {
+            background: #eff6ff;
+            color: #1d4ed8;
+        }
+
+        tr:hover {
+            background: #f9fafb;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: #b91c1c;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 25px;
+            color: #6b7280;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+        }
+
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px #0000000d;
+        }
+
+        .stat-card h3 {
+            margin: 0 0 12px;
+            color: #6b7280;
+            font-size: 15px;
+        }
+
+        .stat-card p {
+            margin: 0;
+            color: #2563eb;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+    </style>
 </head>
+
 <body>
-    <h1>Resume Analysis History</h1>
+    <div class="container">
+        <div class="header">
+            <h1>Resume Analysis History</h1>
+            <a href="/" class="back-link">Analyze New Resume</a>
+        </div>
+        
+        <div class="stats-container">
+            <div class="stat-card">
+                <h3>Total Analyses</h3>
+                <p>{{ stats[0] }}</p>
+            </div>
 
-    <a href="/">Analyze Another Resume</a>
+            <div class="stat-card">
+                <h3>Average ATS Score</h3>
+                <p>{{ stats[1] }}%</p>
+            </div>
 
-    <table border="1" cellpadding="10">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Candidate</th>
-                <th>Email</th>
-                <th>ATS Score</th>
-                <th>Date</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for record in records %}
-            <tr>
-                <td>{{ record[0] }}</td>
-                <td>{{ record[1] }}</td>
-                <td>{{ record[2] }}</td>
-                <td>{{ record[3] }}%</td>
-                <td>{{ record[4] }}</td>
-            </tr>
-            {% else %}
-            <tr>
-                <td colspan="5">No analysis history available.</td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+            <div class="stat-card">
+                <h3>Highest ATS Score</h3>
+                <p>{{ stats[2] }}%</p>
+            </div>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Candidate</th>
+                        <th>Email</th>
+                        <th>ATS Score</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for record in records %}
+                    <tr>
+                        <td>{{ record[0] }}</td>
+                        <td>{{ record[1] or "N/A" }}</td>
+                        <td>{{ record[2] or "N/A" }}</td>
+                        <td>{{ record[3] }}%</td>
+                        <td>{{ record[4] }}</td>
+                        <td>
+                            <form action="/delete/{{ record[0] }}"
+                                  method="POST"
+                                  onsubmit="return confirm('Delete this record?');">
+                                <button class="delete-btn" type="submit">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="6" class="empty">
+                            No analysis history available.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
 </body>
 </html>
