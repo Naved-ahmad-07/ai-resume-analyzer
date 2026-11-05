@@ -1,176 +1,134 @@
-/* ==========================================================
-   AI Resume Analyzer - script.js
-   Place in: static/script.js
-   Works with the existing markup (no extra HTML changes needed).
-   ========================================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
-    const form = document.querySelector("form");
-    if (!form) return;
 
+    const form = document.getElementById("analyzeForm");
     const fileInput = document.getElementById("Resume");
-    const jdInput = form.querySelector("textarea[name='job_description']");
-    const submitBtn = form.querySelector("button[type='submit']");
+    const dropZone = document.getElementById("dropZone");
+    const fileName = document.getElementById("fileName");
+    const jdInput = document.getElementById("jobDescription");
+    const wordCount = document.getElementById("wordCount");
+    const analyzeBtn = document.getElementById("analyzeBtn");
+    const themeToggle = document.getElementById("themeToggle");
 
-    const ALLOWED_EXTENSIONS = [".pdf", ".docx"];
-    const MAX_FILE_MB = 5;
-    const MIN_JD_WORDS = 30;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const defaultBtnText = submitBtn ? submitBtn.textContent.trim() : "";
+    const MAX_SIZE = 5 * 1024 * 1024;
 
-    /* ---------- Helpers ---------- */
-
-    function createHint(afterEl) {
-        const hint = document.createElement("p");
-        hint.className = "field-hint";
-        afterEl.insertAdjacentElement("afterend", hint);
-        return hint;
+    // DARK / LIGHT MODE
+    if (localStorage.getItem("theme") === "dark") {
+        document.body.classList.add("dark");
+        themeToggle.textContent = "☾";
     }
 
-    function setHint(hint, text, isError = false) {
-        hint.textContent = text;
-        hint.classList.toggle("is-error", isError);
-        hint.setAttribute("role", isError ? "alert" : "status");
-    }
+    themeToggle.addEventListener("click", () => {
+        document.body.classList.toggle("dark");
 
-    function formatSize(bytes) {
-        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(0) + " KB";
-        return (bytes / (1024 * 1024)).toFixed(1) + " MB";
-    }
+        const dark = document.body.classList.contains("dark");
 
-    /* ---------- Resume file: validation + feedback ---------- */
+        localStorage.setItem("theme", dark ? "dark" : "light");
+        themeToggle.textContent = dark ? "☾" : "☀";
+    });
 
-    const fileHint = fileInput ? createHint(fileInput) : null;
+    // FILE UPLOAD
+    function validateFile(file) {
 
-    function validateFile() {
-        if (!fileInput || !fileInput.files.length) return true;
+        if (!file) return false;
 
-        const file = fileInput.files[0];
-        const name = file.name.toLowerCase();
-        const okType = ALLOWED_EXTENSIONS.some((ext) => name.endsWith(ext));
+        const extension = file.name.split(".").pop().toLowerCase();
 
-        if (!okType) {
-            setHint(fileHint, "Unsupported file type. Upload a PDF or DOCX resume.", true);
-            fileInput.value = "";
+        if (!["pdf", "docx"].includes(extension)) {
+            alert("Please upload a PDF or DOCX file.");
             return false;
         }
 
-        if (file.size > MAX_FILE_MB * 1024 * 1024) {
-            setHint(fileHint, `File is too large. Maximum size is ${MAX_FILE_MB} MB.`, true);
-            fileInput.value = "";
+        if (file.size > MAX_SIZE) {
+            alert("File size must be less than 5 MB.");
             return false;
         }
 
-        setHint(fileHint, `Selected: ${file.name} (${formatSize(file.size)})`);
         return true;
     }
 
-    if (fileInput) {
-        fileInput.addEventListener("change", validateFile);
+    function showFile(file) {
+        if (!validateFile(file)) {
+            fileInput.value = "";
+            fileName.textContent = "No file selected";
+            return;
+        }
 
-        // Drag and drop onto the file field
-        ["dragenter", "dragover"].forEach((evt) =>
-            fileInput.addEventListener(evt, () => fileInput.classList.add("is-dragover"))
-        );
-        ["dragleave", "drop"].forEach((evt) =>
-            fileInput.addEventListener(evt, () => fileInput.classList.remove("is-dragover"))
-        );
-        fileInput.addEventListener("drop", (e) => {
-            if (!e.dataTransfer || !e.dataTransfer.files.length) return;
+        const size = (file.size / 1024).toFixed(1);
+
+        fileName.textContent =
+            "✓ " + file.name + " (" + size + " KB)";
+    }
+
+    fileInput.addEventListener("change", () => {
+        showFile(fileInput.files[0]);
+    });
+
+    // DRAG AND DROP
+    ["dragenter", "dragover"].forEach(event => {
+        dropZone.addEventListener(event, e => {
             e.preventDefault();
-            fileInput.files = e.dataTransfer.files;
-            validateFile();
+            dropZone.classList.add("dragover");
         });
-    }
+    });
 
-    /* ---------- Job description: live word counter ---------- */
+    ["dragleave", "drop"].forEach(event => {
+        dropZone.addEventListener(event, e => {
+            e.preventDefault();
+            dropZone.classList.remove("dragover");
+        });
+    });
 
-    if (jdInput) {
-        const jdHint = createHint(jdInput);
+    dropZone.addEventListener("drop", e => {
+        const files = e.dataTransfer.files;
 
-        const updateCount = () => {
-            const text = jdInput.value.trim();
-            const words = text ? text.split(/\s+/).length : 0;
+        if (!files.length) return;
 
-            if (words === 0) {
-                setHint(jdHint, "");
-            } else if (words < MIN_JD_WORDS) {
-                setHint(
-                    jdHint,
-                    `${words} words. Add more detail from the job post for a more accurate match.`
-                );
-            } else {
-                setHint(jdHint, `${words} words`);
-            }
-        };
+        fileInput.files = files;
+        showFile(files[0]);
+    });
 
-        jdInput.addEventListener("input", updateCount);
-        updateCount();
-    }
+    // LIVE WORD COUNTER
+    jdInput.addEventListener("input", () => {
 
-    /* ---------- Submit: validate, show loading, block double submit ---------- */
+        const words = jdInput.value.trim()
+            ? jdInput.value.trim().split(/\s+/).length
+            : 0;
 
-    function resetButton() {
-        if (!submitBtn) return;
-        submitBtn.disabled = false;
-        submitBtn.textContent = defaultBtnText;
-    }
+        wordCount.textContent = words + " words";
+    });
 
-    form.addEventListener("submit", (e) => {
-        if (!validateFile()) {
+    // FORM SUBMISSION
+    form.addEventListener("submit", e => {
+
+        const file = fileInput.files[0];
+
+        if (!validateFile(file)) {
             e.preventDefault();
             return;
         }
-        if (submitBtn) {
-            submitBtn.disabled = true;
-            submitBtn.textContent = "Analyzing...";
+
+        if (!jdInput.value.trim()) {
+            e.preventDefault();
+            alert("Please enter a job description.");
+            return;
         }
+
+        analyzeBtn.disabled = true;
+        analyzeBtn.innerHTML = "✦ Analyzing Resume...";
+
     });
 
-    // Restore the button if the user comes back with the browser's Back button
-    window.addEventListener("pageshow", resetButton);
+    // SCROLL TO RESULTS
+    const results = document.getElementById("results");
 
-    /* ---------- Results: scroll into view ---------- */
-
-    // "hr + p" is the message banner; "form ~ h2" is the first result section.
-    // Neither exists before the first analysis, so nothing scrolls on a fresh load.
-    const firstResult = document.querySelector("hr + p, form ~ h2");
-    if (firstResult) {
-        firstResult.scrollIntoView({
-            behavior: reduceMotion ? "auto" : "smooth",
-            block: "start",
-        });
+    if (results) {
+        setTimeout(() => {
+            results.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }, 300);
     }
 
-    /* ---------- ATS score: count-up animation + color by range ---------- */
-
-    const scoreEl = document.querySelector("h2 + h1");
-    if (scoreEl) {
-        const match = scoreEl.textContent.match(/-?\d+(\.\d+)?/);
-
-        if (match) {
-            const target = parseFloat(match[0]);
-            const decimals = match[1] ? match[1].length - 1 : 0;
-
-            scoreEl.classList.add(
-                target >= 75 ? "score-high" : target >= 50 ? "score-mid" : "score-low"
-            );
-            scoreEl.setAttribute("aria-label", `ATS score ${target} percent`);
-
-            if (!reduceMotion) {
-                const duration = 900;
-                const start = performance.now();
-
-                const tick = (now) => {
-                    const progress = Math.min((now - start) / duration, 1);
-                    const eased = 1 - Math.pow(1 - progress, 3); // ease-out
-                    scoreEl.textContent = (target * eased).toFixed(decimals) + "%";
-                    if (progress < 1) requestAnimationFrame(tick);
-                };
-
-                scoreEl.textContent = (0).toFixed(decimals) + "%";
-                requestAnimationFrame(tick);
-            }
-        }
-    }
 });
