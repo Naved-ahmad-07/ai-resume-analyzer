@@ -137,6 +137,8 @@ body {
 .hero h1 span {
     background: linear-gradient(100deg,#8067f5,#4e8be8);
     color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
 }
 
 .hero p {
